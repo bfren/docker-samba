@@ -63,17 +63,17 @@ See [`shares-conf-sample.json`](shares-conf-sample.json) for more options.
 
 ## Tags
 
-Images are published to Docker Hub (`bfren/samba`) and Quay.io (`quay.io/bfren/samba`) for `linux/amd64`, `linux/arm/v7` and `linux/arm64`, with Samba 4.23.8 on Alpine 3.24.
+Images are published to Docker Hub (`bfren/samba`) and Quay.io (`quay.io/bfren/samba`) for `linux/amd64`, `linux/arm/v7` and `linux/arm64`, with Samba 4.23.10 on Alpine 3.25.
 
 | Tag                  | Example           | Use when                                   |
 | -------------------- | ----------------- | ------------------------------------------ |
 | `latest`             |                   | You always want the newest image           |
 | `MAJOR`              | `4`               | You want updates, but not breaking changes |
 | `MINOR`              | `4.0`             | You want fixes only - **recommended**      |
-| `VERSION`            | `4.0.4`           | You want to pin this image exactly         |
+| `VERSION`            | `4.0.5`           | You want to pin this image exactly         |
 | `sambaX`, `sambaX.Y` | `samba4.23`       | You want a Samba version                   |
-| `sambaX.Y.Z`         | `samba4.23.8`     | You want an exact Samba release            |
-| `sambaX.Y-VERSION`   | `samba4.23-4.0.4` | You want to pin both                       |
+| `sambaX.Y.Z`         | `samba4.23.10`    | You want an exact Samba release            |
+| `sambaX.Y-VERSION`   | `samba4.23-4.0.5` | You want to pin both                       |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
