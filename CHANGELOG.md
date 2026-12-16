@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.6] - 2026-12-16
+
+### Removed
+
+- Samba 4.23.14 no longer supports the AES-128-GMAC signing algorithm, because it is not secure with multichannel
+  connections (CVE-2026-126983). AES-128-CMAC and HMAC-SHA256 are used instead. If your own configuration lists
+  AES-128-GMAC in `server smb3 signing algorithms`, Samba ignores it with a warning.
+
+### Security
+
+- Samba updated from 4.23.10 to [4.23.14](https://www.samba.org/samba/history/samba-4.23.14.html), which fixes nine
+  vulnerabilities. One let a client act as another user by reauthenticating an existing session (CVE-2026-120972).
+  Several others only affect Active Directory domain controllers.
+- Base image updated to `bfren/alpine-s6` [7.1.1](https://github.com/bfren/docker-alpine-s6/blob/v7.1.1/CHANGELOG.md),
+  which moves to Alpine 3.25.1 and fixes a use-after-free in BusyBox `awk` (CVE-2026-38753).
+
 ## [4.0.5] - 2026-12-06
 
 ### Changed
@@ -59,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[4.0.6]: https://github.com/bfren/docker-samba/compare/v4.0.5...v4.0.6
 [4.0.5]: https://github.com/bfren/docker-samba/compare/v4.0.4...v4.0.5
 [4.0.4]: https://github.com/bfren/docker-samba/compare/v4.0.3...v4.0.4
 [4.0.3]: https://github.com/bfren/docker-samba/compare/v4.0.2...v4.0.3
