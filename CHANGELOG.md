@@ -11,7 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Base image updated to `bfren/alpine-s6` [7.1.3](https://github.com/bfren/docker-alpine-s6/blob/v7.1.3/CHANGELOG.md),
   which includes `tzdata`, so setting `BF_TZ` no longer needs network access when the container starts.
-  Samba stays on 4.23.14.
+
+### Security
+
+- Samba updated from 4.23.14 to [4.23.15](https://www.samba.org/samba/history/samba-4.23.15.html), which fixes 15
+  vulnerabilities. One let an anonymous client read server memory, including password hashes and other users' session
+  keys (CVE-2026-125632). Twelve only affect Active Directory domain controllers.
 
 ## [4.0.7] - 2026-12-21
 
