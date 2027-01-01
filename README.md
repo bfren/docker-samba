@@ -172,4 +172,4 @@ Not within one share - create a separate share for each set of permissions.
 
 ## Copyright
 
-> Copyright (c) 2022-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2022-2027 [bfren](https://bfren.dev) (unless otherwise stated)
